@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rajesh Mishra portfolio</title>
+<meta name="description" content="Rajesh Mishra, freelance digital and performance marketer in Bengaluru. Meta Ads, SEO and social media.">
+
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one calm column, big name up top, services as a ruled list, case studies as two wide panels with result slots */
+:root{
+  --bg:#F5F7F8; --surface:#FFFFFF; --fg:#13222B; --muted:#52646E; --line:#D9E1E5;
+  --accent:#0B6E5F; --accent-fg:#FFFFFF; --slot:#FFF3CF; --slot-fg:#6B4E00;
+  --display:"Bricolage Grotesque","Trebuchet MS",sans-serif; --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E171C; --surface:#15222A; --fg:#E7EEF1; --muted:#9BAEB8; --line:#26373F;
+  --accent:#4FC3AC; --accent-fg:#06211C; --slot:#3A2F0E; --slot-fg:#F3D98A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E171C; --surface:#15222A; --fg:#E7EEF1; --muted:#9BAEB8; --line:#26373F;
+  --accent:#4FC3AC; --accent-fg:#06211C; --slot:#3A2F0E; --slot-fg:#F3D98A; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+.wrap{max-width:960px;margin:0 auto}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);line-height:1.1;text-wrap:balance;margin:0}
+nav{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:20px 0;font-size:14px}
+nav .links{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--fg)}
+nav b{font-family:var(--display);font-size:18px;color:var(--fg)}
+.hero{padding:56px 0 48px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 16px}
+.hero h1{font-size:clamp(40px,8vw,76px);font-weight:700;letter-spacing:-.02em;max-width:14ch}
+.hero p.lead{font-size:clamp(17px,2.4vw,20px);color:var(--muted);max-width:56ch;margin:20px 0 28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 20px;border-radius:6px;font-weight:600;text-decoration:none;font-size:15px;border:1px solid var(--accent)}
+.btn.p{background:var(--accent);color:var(--accent-fg)}
+.btn.s{color:var(--accent)}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+section>h2{font-size:clamp(28px,4.5vw,40px);margin-bottom:28px}
+.about{display:grid;grid-template-columns:2fr 1fr;gap:40px}
+.about>*{min-width:0}
+.about p{margin:0 0 14px;max-width:62ch}
+.facts{list-style:none;margin:0;padding:0;font-size:14px}
+.facts li{padding:10px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
+.facts li span:first-child{color:var(--muted)}
+.facts li span:last-child{text-align:right;font-weight:500}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0;border-top:1px solid var(--line)}
+.svc div{padding:22px 24px 22px 0;border-bottom:1px solid var(--line)}
+.svc h3{font-size:21px;margin-bottom:8px}
+.svc p{margin:0;color:var(--muted);font-size:15px}
+.case{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:28px;margin-bottom:20px}
+.case header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;margin-bottom:6px}
+.case h3{font-size:26px}
+.tag{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.case .what{color:var(--muted);margin:0 0 20px;max-width:64ch}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.cols>*{min-width:0}
+.cols h4{margin:0 0 8px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.cols ul{margin:0;padding-left:18px}
+.cols li{margin-bottom:6px;font-size:15px}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:22px}
+.slot{background:var(--slot);color:var(--slot-fg);border-radius:6px;padding:10px 12px;font-size:13px;line-height:1.35}
+.slot b{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:2px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
+.steps h3{font-size:18px;margin-bottom:6px}
+.steps p{margin:0;color:var(--muted);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid var(--line);background:var(--surface);padding:6px 12px;border-radius:999px;font-size:14px}
+.contact{border-bottom:0;padding-bottom:72px}
+.contact .big{font-family:var(--display);font-size:clamp(24px,5vw,40px);overflow-wrap:anywhere;user-select:all}
+.contact p{margin:8px 0 0;color:var(--muted)}
+footer{padding:24px 0 32px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:center}
+.hero-grid>*{min-width:0}
+.art{width:100%;height:auto;display:block}
+.art .card{fill:var(--surface);stroke:var(--line)}
+.art .bar{fill:var(--accent)}
+.art .bar2{fill:var(--accent);opacity:.35}
+.art .ln{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.art .dot{fill:var(--accent)}
+.art .tx{fill:var(--muted);font:600 11px var(--body)}
+.art .chip{fill:var(--bg);stroke:var(--line)}
+.art .ic{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.chartbox{margin-top:22px;border:1px solid var(--line);border-radius:8px;padding:16px;background:var(--bg)}
+.chartbox .ch{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline;margin-bottom:8px}
+.chartbox .ch b{font-size:14px}
+.badge{font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:var(--slot);color:var(--slot-fg);padding:3px 8px;border-radius:4px;font-weight:600}
+.chartbox svg{width:100%;height:auto;display:block}
+.chartbox .ax{fill:var(--muted);font:12px var(--body)}
+.chartbox .gl{stroke:var(--line);stroke-width:1}
+.chartbox .cl{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.chartbox .ca{fill:var(--accent);opacity:.12}
+.chartbox .cb{fill:var(--accent)}
+.chartbox .cd{fill:var(--accent);stroke:var(--bg);stroke-width:2}
+.shot{margin-top:22px;border:2px dashed var(--line);border-radius:8px;min-height:120px;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;color:var(--muted);font-size:14px;background:var(--bg)}
+.shot b{display:block;color:var(--fg);margin-bottom:2px}
+.funnel{display:block;width:100%;max-width:640px;height:auto;margin:0 auto 32px}
+.funnel .f1{fill:var(--accent);opacity:.9}.funnel .f2{fill:var(--accent);opacity:.6}.funnel .f3{fill:var(--accent);opacity:.35}.funnel .f4{fill:var(--accent);opacity:.18}
+.funnel text{font:600 14px var(--body);fill:var(--fg)}.funnel text.w{fill:var(--accent-fg)}
+@media(max-width:640px){.hero-grid{grid-template-columns:1fr}}
+@media(max-width:640px){.about,.cols{grid-template-columns:1fr}.hero{padding-top:32px}}
+@media(prefers-reduced-motion:no-preference){.btn{transition:transform .15s}.btn:hover{transform:translateY(-2px)}}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+<nav><b>Rajesh Mishra</b><div class="links"><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#contact">Contact</a></div></nav>
+
+<header class="hero"><div class="hero-grid"><div>
+  <p class="eyebrow">Performance marketing · SEO · Social media</p>
+  <h1>Marketing that brings in customers.</h1>
+  <p class="lead">I run Meta Ads, SEO and social media for small brands in Bengaluru and remotely. With 11 years in web and cloud technology, I also take care of site speed, tracking and the technical side of growth.</p>
+  <div class="btns"><a class="btn p" href="#contact">Work with me</a><a class="btn s" href="#work">See my projects</a></div>
+</div>
+<div><svg class="art" viewBox="0 0 420 340" role="img" aria-label="Illustration of a marketing dashboard with a growth line, bars and message icons">
+  <rect class="card" x="20" y="20" width="300" height="220" rx="12"/>
+  <text class="tx" x="40" y="48">GROWTH</text>
+  <line x1="40" y1="190" x2="300" y2="190" stroke="var(--line)"/>
+  <line x1="40" y1="150" x2="300" y2="150" stroke="var(--line)"/>
+  <line x1="40" y1="110" x2="300" y2="110" stroke="var(--line)"/>
+  <rect class="bar2" x="52" y="150" width="26" height="40" rx="3"/>
+  <rect class="bar2" x="96" y="132" width="26" height="58" rx="3"/>
+  <rect class="bar2" x="140" y="118" width="26" height="72" rx="3"/>
+  <rect class="bar2" x="184" y="100" width="26" height="90" rx="3"/>
+  <rect class="bar2" x="228" y="84" width="26" height="106" rx="3"/>
+  <rect class="bar" x="272" y="66" width="26" height="124" rx="3"/>
+  <polyline class="ln" points="65,142 109,124 153,108 197,88 241,72 285,52"/>
+  <circle class="dot" cx="285" cy="52" r="6"/>
+  <rect class="card" x="240" y="205" width="160" height="110" rx="12"/>
+  <text class="tx" x="258" y="232">REACH</text>
+  <circle cx="288" cy="276" r="24" fill="none" stroke="var(--line)" stroke-width="10"/>
+  <circle cx="288" cy="276" r="24" fill="none" stroke="var(--accent)" stroke-width="10" stroke-dasharray="100 151" transform="rotate(-90 288 276)"/>
+  <rect x="332" y="258" width="50" height="8" rx="4" fill="var(--accent)" opacity=".7"/>
+  <rect x="332" y="274" width="38" height="8" rx="4" fill="var(--line)"/>
+  <rect x="332" y="290" width="44" height="8" rx="4" fill="var(--line)"/>
+  <rect class="chip" x="20" y="258" width="52" height="52" rx="12"/>
+  <path class="ic" d="M33 288 l3 -4 a12 12 0 1 1 5 5 z"/>
+  <rect class="chip" x="84" y="258" width="52" height="52" rx="12"/>
+  <rect class="ic" x="96" y="274" width="28" height="19" rx="3"/><path class="ic" d="M96 276 l14 10 l14 -10"/>
+  <rect class="chip" x="148" y="258" width="52" height="52" rx="12"/>
+  <path class="ic" d="M160 272 h28 v16 h-17 l-6 6 v-6 h-5 z"/>
+</svg></div></div></header>
+
+<section id="about">
+  <h2>About</h2>
+  <div class="about">
+    <div>
+      <p>I started in web development and cloud engineering, building and running sites that handle heavy traffic. In 2026 I moved into digital marketing and now manage the marketing for two live brands.</p>
+      <p>I use AI tools to build the brand voice, test design ideas and track growth, and I use Google Analytics, Instagram and YouTube analytics to see what is working. That background shapes how I work. I check that the site loads fast, that tracking is set up correctly, and that the landing page matches the ad before I spend a rupee on traffic.</p>
+    </div>
+    <ul class="facts">
+      <li><span>Based in</span><span>Bengaluru, India</span></li>
+      <li><span>Works</span><span>Remote or hybrid</span></li>
+      <li><span>Languages</span><span>Hindi, English</span></li>
+      <li><span>Focus</span><span>Meta Ads, SEO, SMO</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="services">
+  <h2>What I do</h2>
+  <div class="svc">
+    <div><h3>Meta Ads</h3><p>Facebook and Instagram campaigns: audiences, creatives, budgets, testing and weekly reporting.</p></div>
+    <div><h3>SEO</h3><p>Keyword research, on-page fixes, content improvements and site speed so pages rank and convert.</p></div>
+    <div><h3>Social media</h3><p>Instagram content planning, posting and engagement that builds an audience over time.</p></div>
+    <div><h3>Content and blogs</h3><p>Blog posts written around what customers search for, published on a regular schedule.</p></div>
+    <div><h3>SMS, email and WhatsApp</h3><p>Messages that reach customers directly: offers, reminders and follow-ups that bring people back.</p></div>
+    <div><h3>Analytics and reporting</h3><p>Google Analytics, Instagram Insights and YouTube Analytics to track what grows and what to fix.</p></div>
+  </div>
+</section>
+
+<section id="work">
+  <h2>Selected work</h2>
+
+  <article class="case">
+    <header><h3>Nutricaresutra</h3><span class="tag">Health and nutrition · Freelance</span></header>
+    <p class="what">A health and nutrition brand. I manage its Instagram, Meta Ads and website SEO.</p>
+    <div class="cols">
+      <div><h4>What I do</h4><ul>
+        <li>Plan and run Meta Ads campaigns with tested audiences and creatives</li>
+        <li>Plan and publish Instagram content</li>
+        <li>Keyword research and on-page SEO for the website</li>
+        <li>SMS, email and WhatsApp messages to customers</li>
+        <li>Track growth with Google Analytics and Instagram Insights</li>
+      </ul></div>
+      <div><h4>Channels</h4><ul>
+        <li>Meta Ads (Facebook and Instagram)</li>
+        <li>Instagram organic</li>
+        <li>Search (SEO)</li>
+        <li>SMS, email and WhatsApp</li>
+      </ul></div>
+	  <p class="what"><a href="https://nutricaresutra.com">https://nutricaresutra.com</a></p>
+    </div>
+    <!-- <div class="results">
+      <div class="slot"><b>Add result</b>Ad spend managed</div>
+      <div class="slot"><b>Add result</b>Leads or sales</div>
+      <div class="slot"><b>Add result</b>Cost per lead</div>
+      <div class="slot"><b>Add result</b>Follower or traffic growth</div>
+    </div> -->
+    <!-- <div class="chartbox"><div class="ch"><b>Weekly leads, Nutricaresutra</b><span class="badge" data-sample>Sample data, replace with real numbers</span></div><div id="c1"></div></div>
+    <div class="shot"><div><b>Screenshot slot</b>Add a Meta Ads Manager or Instagram Insights screenshot here</div></div> -->
+  </article>
+
+  <article class="case">
+    <header><h3>Vgentive</h3><span class="tag">Website · Freelance</span></header>
+    <p class="what">I create the posts and blog content and work on growing the brand's organic reach.</p>
+    <div class="cols">
+      <div><h4>What I do</h4><ul>
+        <li>Write and publish blog posts</li>
+        <li>Create and schedule social media posts</li>
+        <li>Build organic growth through SEO-led content</li>
+        <li>SMS, email and WhatsApp messages to customers</li>
+        <li>Track results with Google Analytics and YouTube Analytics</li>
+      </ul></div>
+      <div><h4>Channels</h4><ul>
+        <li>Blog and SEO</li>
+        <li>Social media</li>
+        <li>SMS, email and WhatsApp</li>
+      </ul></div>
+	  <p class="what"><a href="https://www.vgentive.com">https://www.vgentive.com</a></p>
+    </div>
+    <!--<div class="results">
+      <div class="slot"><b>Add result</b>Posts published</div>
+      <div class="slot"><b>Add result</b>Organic traffic change</div>
+      <div class="slot"><b>Add result</b>Keywords ranking</div>
+      <div class="slot"><b>Add result</b>Audience growth</div>
+    </div> -->
+     <!-- <div class="chartbox"><div class="ch"><b>Monthly organic visits, Vgentive</b><span class="badge" data-sample>Sample data, replace with real numbers</span></div><div id="c2"></div></div>
+    <div class="shot"><div><b>Screenshot slot</b>Add a Google Analytics or Search Console screenshot here</div></div> -->
+  </article>
+</section>
+
+<section id="process">
+  <h2>How I work</h2>
+  <svg class="funnel" viewBox="0 0 640 190" role="img" aria-label="Marketing funnel: reach, clicks, leads, customers">
+    <polygon class="f1" points="0,0 640,0 600,44 40,44"/><text class="w" x="320" y="28" text-anchor="middle">Reach: ads, SEO, social</text>
+    <polygon class="f2" points="40,48 600,48 560,92 80,92"/><text class="w" x="320" y="76" text-anchor="middle">Clicks and visits</text>
+    <polygon class="f3" points="80,96 560,96 520,140 120,140"/><text x="320" y="124" text-anchor="middle">Leads: forms, WhatsApp, email</text>
+    <polygon class="f4" points="120,144 520,144 480,188 160,188"/><text x="320" y="172" text-anchor="middle">Customers and repeat sales</text>
+  </svg>
+  <div class="steps">
+    <div><h3>Audit</h3><p>I look at your site, tracking, past ads and competitors to find the quickest gains.</p></div>
+    <div><h3>Plan</h3><p>We agree on a goal, a budget and a content calendar before anything goes live.</p></div>
+    <div><h3>Launch and test</h3><p>I run small tests on audiences, creatives and keywords, then put money behind what works.</p></div>
+    <div><h3>Report</h3><p>You get a clear report on spend, leads and what I will change next.</p></div>
+  </div>
+</section>
+
+<section id="tools">
+  <h2>Tools and skills</h2>
+  <div class="chips">
+    <span>Meta Ads Manager</span><span>Meta Business Suite</span><span>Google Analytics</span><span>Google Search Console</span><span>Instagram Insights</span><span>YouTube Analytics</span><span>Google Cloud</span><span>SMS marketing</span><span>Email marketing</span><span>WhatsApp marketing</span><span>Keyword research</span><span>On-page SEO</span><span>WordPress</span><span>Content planning</span><span>Website speed</span><span>Tracking setup</span><span>AI tools for brand building, design ideas and growth tracking</span>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <h2>Let's talk</h2>
+  <div class="big">rajseo18@gmail.com</div>
+  <!-- <p>+91 7217773567 · Bengaluru, India</p> -->
+</section>
+
+<footer>© 2026 Rajesh Mishra</footer>
+</div>
+
+<script>
+/* Edit these numbers with your real data. Set sample:false to hide the "Sample data" badge. */
+var CHARTS={
+  c1:{sample:true,type:"line",labels:["W1","W2","W3","W4","W5","W6","W7","W8"],values:[12,15,14,21,26,30,34,41]},
+  c2:{sample:true,type:"bar",labels:["Jul","Aug","Sep","Oct","Nov","Dec"],values:[120,190,260,340,430,560]}
+};
+(function(){
+  var NS="http://www.w3.org/2000/svg";
+  function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+  function nice(max){var p=Math.pow(10,Math.floor(Math.log(max)/Math.LN10)),f=max/p;var n=f<=1?1:f<=2?2:f<=5?5:10;return n*p}
+  function draw(id,c){
+    var box=document.getElementById(id);if(!box)return;
+    var W=560,H=220,L=40,R=12,T=14,B=30,top=nice(Math.max.apply(null,c.values)),n=c.values.length;
+    var svg=el("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":"Chart of "+c.labels.join(", ")+": "+c.values.join(", ")},box);
+    var iw=W-L-R,ih=H-T-B;
+    function y(v){return T+ih-(v/top)*ih}
+    for(var i=0;i<=4;i++){var v=top*i/4,yy=y(v);
+      el("line",{x1:L,x2:W-R,y1:yy,y2:yy,"class":"gl"},svg);
+      var t=el("text",{x:L-6,y:yy+4,"text-anchor":"end","class":"ax"},svg);t.textContent=Math.round(v)}
+    var step=iw/n;
+    function x(i){return c.type==="bar"?L+step*i+step/2:L+(n===1?iw/2:iw*i/(n-1))}
+    c.labels.forEach(function(l,i){var t=el("text",{x:x(i),y:H-8,"text-anchor":"middle","class":"ax"},svg);t.textContent=l});
+    if(c.type==="bar"){
+      c.values.forEach(function(v,i){var bw=Math.min(44,step*0.6);
+        el("rect",{x:x(i)-bw/2,y:y(v),width:bw,height:T+ih-y(v),rx:3,"class":"cb",opacity:i===n-1?1:0.55},svg)});
+    }else{
+      var pts=c.values.map(function(v,i){return x(i)+","+y(v)}).join(" ");
+      el("polygon",{points:x(0)+","+(T+ih)+" "+pts+" "+x(n-1)+","+(T+ih),"class":"ca"},svg);
+      el("polyline",{points:pts,"class":"cl"},svg);
+      el("circle",{cx:x(n-1),cy:y(c.values[n-1]),r:5,"class":"cd"},svg);
+    }
+    var last=el("text",{x:x(n-1),y:y(c.values[n-1])-10,"text-anchor":"middle","class":"ax",style:"font-weight:600"},svg);last.textContent=c.values[n-1];
+    if(!c.sample){var b=box.parentNode.querySelector("[data-sample]");if(b)b.hidden=true}
+  }
+  for(var k in CHARTS)draw(k,CHARTS[k]);
+})();
+</script>
+
+
+</body>
+</html>
